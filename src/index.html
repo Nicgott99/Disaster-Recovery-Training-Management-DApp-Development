@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Recovery Training Management DApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/styles.css"> </head>
+<body>
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <p class="text-gradient">Initializing DApp Environment</p>
+        </div>
+    </div>
+
+    <div class="app-container" style="display: none;">
+        <header class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <div class="logo-icon"><i class="fas fa-shield-alt"></i></div>
+                    <span>DisasterRecovery</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="nav-link active" data-section="dashboard"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+                    <a href="#" class="nav-link" data-section="registration"><i class="fas fa-user-plus"></i><span>Registration</span></a>
+                    <a href="#" class="nav-link" data-section="trainer"><i class="fas fa-chalkboard-teacher"></i><span>Booking</span></a>
+                    <a href="#" class="nav-link" data-section="schedule"><i class="fas fa-calendar-alt"></i><span>Schedule</span></a>
+                    <a href="#" class="nav-link" data-section="admin"><i class="fas fa-user-shield"></i><span>Admin</span></a>
+                    <a href="#" class="nav-link" data-section="search"><i class="fas fa-search"></i><span>Search</span></a>
+                </div>
+                <div class="nav-actions">
+                    <div class="network-indicator" id="networkIndicator">
+                        <div class="indicator-dot"></div>
+                        <span id="networkName">Disconnected</span>
+                    </div>
+                    <div class="account-info" id="accountInfo" style="display: none;">
+                        <div class="account-avatar"><i class="fas fa-user"></i></div>
+                        <div class="account-details">
+                            <span class="account-address" id="userAddress">Not connected</span>
+                            <span class="account-balance" id="userBalance">0 ETH</span>
+                        </div>
+                    </div>
+                    <button class="connect-btn" id="connectBtn"><i class="fas fa-plug"></i> Connect to Ganache</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-container"> 
+            <section class="content-section active" id="dashboardSection">
+                <div class="section-header">
+                        <h1 class="text-gradient">Disaster Recovery Training Management</h1>
+                        <p>A decentralized platform for managing emergency response training programs.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card glass-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-content"><h3 id="participantsCount">0</h3><p>Total Participants</p></div></div>
+                    <div class="stat-card glass-card"><div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div><div class="stat-content"><h3 id="trainersCount">0</h3><p>Active Trainers</p></div></div>
+                    <div class="stat-card glass-card"><div class="stat-icon"><i class="fas fa-calendar-check"></i></div><div class="stat-content"><h3 id="sessionsCount">0</h3><p>Sessions Booked</p></div></div>
+                    <div class="stat-card glass-card"><div class="stat-icon"><i class="fas fa-certificate"></i></div><div class="stat-content"><h3 id="certificatesCount">0</h3><p>Certificates Issued</p></div></div>
+                </div>
+    
+            </section>
+
+            
+            <section class="content-section" id="registrationSection">
+                <div class="section-header"><h1 class="text-gradient">User Registration</h1><p>Register new participants, trainers, or admins.</p></div>
+                <div class="registration-tabs glass-card">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="participant-reg">Participant</button>
+                        <button class="tab-btn" data-tab="trainer-reg">Trainer</button>
+                        <button class="tab-btn" data-tab="admin-reg">Admin</button>
+                    </div>
+                    <div class="tab-content active" id="participant-reg-tab">
+                        <form class="form-card" onsubmit="return false;">
+                            <h3><i class="fas fa-user-graduate"></i> Register as a Participant</h3>
+                            <div class="form-group"><label>Full Name *</label><input type="text" id="pName" class="form-input" required></div>
+                            <div class="form-group"><label>Age *</label><input type="number" id="pAge" class="form-input" required></div>
+                            <div class="form-group"><label>Gender *</label><select id="pGender" class="form-input" required><option value="0">Male</option><option value="1">Female</option><option value="2">Other</option></select></div>
+                            <div class="form-group"><label>District *</label><input type="text" id="pDistrict" class="form-input" required></div>
+                            <div class="form-group"><label>Training Interest *</label><select id="pInterest" class="form-input" required><option value="0">First Aid</option><option value="1">Shelter Rebuild</option><option value="2">Food Safety</option></select></div>
+                            <button type="button" class="submit-btn" id="participantRegisterBtn"><i class="fas fa-user-plus"></i> Register Participant</button>
+                        </form>
+                    </div>
+                    <div class="tab-content" id="trainer-reg-tab">
+                        <form class="form-card" onsubmit="return false;">
+                            <h3><i class="fas fa-chalkboard-teacher"></i> Register as a Trainer</h3>
+                            <div class="form-group"><label>Full Name *</label><input type="text" id="trainerName" class="form-input" required></div>
+                            <div class="form-group"><label>District *</label><input type="text" id="trainerDistrict" class="form-input" required></div>
+                            <div class="form-group">
+                                <label>Training Expertise * (Select all that apply)</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" id="expertiseFirstAid" value="0">
+                                        <span class="checkmark"></span>
+                                        First Aid
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" id="expertiseShelterRebuild" value="1">
+                                        <span class="checkmark"></span>
+                                        Shelter Rebuild
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" id="expertiseFoodSafety" value="2">
+                                        <span class="checkmark"></span>
+                                        Food Safety
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="button" class="submit-btn" id="trainerRegisterBtn"><i class="fas fa-user-tie"></i> Register Trainer</button>
+                        </form>
+                    </div>
+                    <div class="tab-content" id="admin-reg-tab">
+                        <div class="form-card">
+                            <h3><i class="fas fa-user-shield"></i> Register as an Admin</h3>
+                            <p>This will register your current connected wallet address as an admin.</p>
+                            <button type="button" class="submit-btn" id="adminRegisterBtn"><i class="fas fa-user-shield"></i> Register as Admin</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section" id="trainerSection">
+                <div class="section-header"><h1 class="text-gradient">Book Training Slot</h1><p>Check schedules and book a training session with a trainer.</p></div>
+                <div class="glass-card form-card">
+                     <div class="form-group">
+                        <label>Trainer's Wallet Address</label>
+                        <input type="text" id="scheduleTrainerAddress" class="form-input" placeholder="0x...">
+                    </div>
+                     <div class="form-group">
+                        <label>Select Date</label>
+                        <input type="date" id="scheduleDate" class="form-input">
+                    </div>
+                    <button type="button" class="submit-btn" id="findScheduleBtn"><i class="fas fa-search"></i> Find Available Slots</button>
+                    <hr style="margin: 2rem 0; border-color: var(--glass-border);">
+                    <div class="slots-grid" id="slotsGrid">
+                        </div>
+                </div>
+            </section>
+
+            <section class="content-section" id="scheduleSection">
+                <div class="section-header">
+                    <h1 class="text-gradient">Training Schedule</h1>
+                    <p>View complete training schedules for all trainers.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="schedule-controls">
+                        <div class="form-group">
+                            <label>Select Date to View Schedules</label>
+                            <input type="date" id="viewScheduleDate" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Filter by Training Type</label>
+                            <select id="filterTrainingType" class="form-input">
+                                <option value="all">All Training Types</option>
+                                <option value="0">First Aid</option>
+                                <option value="1">Shelter Rebuild</option>
+                                <option value="2">Food Safety</option>
+                            </select>
+                        </div>
+                        <button type="button" class="submit-btn" id="loadAllSchedulesBtn">
+                            <i class="fas fa-calendar-alt"></i> Load All Trainer Schedules
+                        </button>
+                    </div>
+                    <div id="allSchedulesContainer" class="schedules-container">
+                        <p class="schedule-placeholder">Select a date and click "Load All Trainer Schedules" to view all trainer schedules for that day.</p>
+                    </div>
+                </div>
+                
+                <!-- Trainer Schedule Management Section -->
+                <div class="glass-card" id="trainerScheduleManagement" style="margin-top: 2rem; display: none;">
+                    <h3><i class="fas fa-calendar-plus"></i> Manage Your Training Schedule (Trainers Only)</h3>
+                    <div class="schedule-management-controls">
+                        <div class="form-group">
+                            <label>Select Date</label>
+                            <input type="date" id="manageScheduleDate" class="form-input">
+                        </div>
+                        <button type="button" class="submit-btn" id="loadMyScheduleBtn">
+                            <i class="fas fa-eye"></i> View My Current Schedule
+                        </button>
+                    </div>
+                    <div id="myScheduleContainer" class="my-schedule-container">
+                        <!-- Trainer's schedule management will appear here -->
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section" id="adminSection">
+                 <div class="section-header"><h1 class="text-gradient">Administrator Panel</h1></div>
+                 <div class="admin-grid">
+                     <div class="glass-card">
+                         <h3><i class="fas fa-edit"></i> Update Participant Data</h3>
+                         <div class="form-group"><label>Participant ID</label><input type="number" id="updateId" class="form-input" placeholder="1"></div>
+                         <div class="form-group"><label>New Training Interest</label><select id="updateInterest" class="form-input"><option value="0">First Aid</option><option value="1">Shelter Rebuild</option><option value="2">Food Safety</option></select></div>
+                         <button type="button" class="submit-btn" id="updateInterestBtn">Update Interest</button>
+                         <hr style="margin: 1rem 0; border-color: var(--glass-border);">
+                         <button type="button" class="submit-btn" id="markCompleteBtn">Mark Training as Completed</button>
+                     </div>
+                     <div class="glass-card">
+                        <h3><i class="fas fa-certificate"></i> Manage Certificates (Bonus)</h3>
+                        <div class="form-group"><label>Participant ID</label><input type="number" id="certParticipantId" class="form-input" placeholder="1"></div>
+                        <div class="form-group"><label>IPFS Hash (CID)</label><input type="text" id="certIpfsHash" class="form-input" placeholder="Qm..."></div>
+                        <button type="button" class="submit-btn" id="issueCertBtn">Issue Certificate</button>
+                         <hr style="margin: 1rem 0; border-color: var(--glass-border);">
+                        <button type="button" class="submit-btn" id="verifyCertBtn">Verify Certificate</button>
+                        <div id="certificateResult" class="data-display"></div>
+                     </div>
+                 </div>
+            </section>
+            
+            <section class="content-section" id="searchSection">
+                <div class="section-header"><h1 class="text-gradient">Search Participants</h1></div>
+                <div class="glass-card">
+                    <div class="search-box">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="searchDistrict" class="form-input" placeholder="Enter district to search...">
+                        <button type="button" class="submit-btn" id="searchBtn">Search</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead><tr><th>ID</th><th>Name</th><th>District</th><th>Interest</th><th>Completed</th></tr></thead>
+                            <tbody id="searchResultsTable">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <div class="notification-container" id="notificationContainer"></div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>

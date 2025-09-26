@@ -1,0 +1,25 @@
+{
+  "name": "disaster-recovery-dapp",
+  "version": "1.0.0",
+  "description": "Disaster Recovery Training Management DApp",
+  "main": "truffle-config.js",
+  "scripts": {
+    "start": "lite-server",
+    "dev": "lite-server",
+    "test": "truffle test",
+    "compile": "truffle compile",
+    "migrate": "truffle migrate",
+    "ganache": "ganache --port 8545"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "4.9.6",
+    "@truffle/hdwallet-provider": "2.1.15",
+    "ethers": "^6.15.0",
+    "web3": "1.10.3"
+  },
+  "devDependencies": {
+    "ganache": "7.7.7",
+    "lite-server": "2.6.1",
+    "truffle": "5.11.5"
+  }
+}
